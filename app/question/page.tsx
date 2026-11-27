@@ -39,7 +39,7 @@ type InputQuestion = QuestionBase & {
 
 type Question = ChoiceQuestion | InputQuestion;
 
- const quizQuestions: Question[] = [
+const quizQuestions: Question[] = [
   { id: "gender", question: "Gender", options: ["Male", "Female", "Other"] },
   {
     id: "smoking",
@@ -127,7 +127,7 @@ export default function QuizPage() {
 
   const ageOptions = useMemo(
     () => Array.from({ length: 91 }, (_, i) => `${i + 10}`),
-    []
+    [],
   );
 
   const visibleQuestions = useMemo(() => {
@@ -222,15 +222,15 @@ export default function QuizPage() {
           prediction: data.prediction,
           probability: data.probability,
           message: data.message,
-        })
+        }),
       );
       const clinicalParam = encodeURIComponent(
-        JSON.stringify(data.clinicalData)
+        JSON.stringify(data.clinicalData),
       );
 
       // IMPORTANT: your result page is /result
       router.push(
-        `/result?prediction=${predictionParam}&clinicalData=${clinicalParam}`
+        `/result?prediction=${predictionParam}&clinicalData=${clinicalParam}`,
       );
     } catch (err: any) {
       alert(err?.message || "Something went wrong");
