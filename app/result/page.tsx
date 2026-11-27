@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
+import { Suspense } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ResponsiveContainer,
@@ -60,7 +61,7 @@ function safeParseJSON<T>(raw: string | null): T | null {
   }
 }
 
-export default function ResultPage() {
+export default function ResultContent() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -258,5 +259,14 @@ export default function ResultPage() {
         {/* </Link> */}
       </main>
     </div>
+  );
+}
+
+
+export default function ResultPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center">Loading results...</div>}>
+      <ResultContent />
+    </Suspense>
   );
 }
