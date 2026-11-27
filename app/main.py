@@ -6,7 +6,8 @@ import pickle
 from pathlib import Path
 from typing import Dict, Any
 
-from .mapping import map_quiz_to_clinical, CLINICAL_KEYS
+# from .mapping import map_quiz_to_clinical, CLINICAL_KEYS
+from mapping import map_quiz_to_clinical, CLINICAL_KEYS
 
 app = FastAPI(title="Diabetes Risk API")
 
