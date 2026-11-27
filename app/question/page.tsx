@@ -39,7 +39,7 @@ type InputQuestion = QuestionBase & {
 
 type Question = ChoiceQuestion | InputQuestion;
 
-export const quizQuestions: Question[] = [
+ const quizQuestions: Question[] = [
   { id: "gender", question: "Gender", options: ["Male", "Female", "Other"] },
   {
     id: "smoking",
