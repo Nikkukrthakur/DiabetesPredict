@@ -61,7 +61,7 @@ function safeParseJSON<T>(raw: string | null): T | null {
   }
 }
 
-export default function ResultContent() {
+  function ResultContent() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
